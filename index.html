@@ -452,11 +452,11 @@
         position: absolute;
         inset: 0;
         z-index: -1;
-        background: linear-gradient(
+       background: linear-gradient(
           115deg,
           #4a3723 0%,
-          #a8845a 48%,
-          #640004 100%
+          #a8845a 30%,
+          var(--crimson) 100%
         );
         opacity: 0;
         transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -574,8 +574,8 @@
          background: linear-gradient(
           115deg,
           #4a3723 0%,
-          #a8845a 48%,
-          #640004 100%
+          #a8845a 30%,
+          var(--crimson) 100%
         );
         background-size:
           auto,
@@ -928,11 +928,11 @@
         position: absolute;
         inset: 0;
         z-index: -1;
-        background: linear-gradient(
+       background: linear-gradient(
           115deg,
           #4a3723 0%,
-          #a8845a 48%,
-          #640004 100%
+          #a8845a 30%,
+          var(--crimson) 100%
         );
         opacity: 0;
         transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1120,25 +1120,59 @@
 
       /* Footer */
       footer {
-        background: var(--crimson);
-        color: rgba(250, 247, 240, 0.85);
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+        background-color: var(--crimson);
+       background: linear-gradient(
+          115deg,
+          #4a3723 0%,
+          #a8845a 30%,
+          var(--crimson) 100%
+        );
+        color: rgba(250, 247, 240, 0.9);
         text-align: center;
-        padding: 2.25rem 1.5rem;
+        padding: 2.5rem 1.5rem;
         border-top: 2px solid var(--bronze);
         font-size: 0.88rem;
       }
 
+      footer::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        opacity: 0.16;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e3ccb0' stroke-width='0.85'%3E%3Cpolygon points='36,0 44,18 63,9 54,28 72,36 54,44 63,63 44,54 36,72 28,54 9,63 18,44 0,36 18,28 9,9 28,18'/%3E%3Cpolygon points='36,12 45,27 60,36 45,45 36,60 27,45 12,36 27,27'/%3E%3Crect x='18' y='18' width='36' height='36'/%3E%3Crect x='18' y='18' width='36' height='36' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='6.5'/%3E%3Cpath d='M0,0 L18,18 M72,0 L54,18 M0,72 L18,54 M72,72 L54,54'/%3E%3C/g%3E%3C/svg%3E");
+        background-size: 72px 72px;
+        -webkit-mask-image: radial-gradient(
+          ellipse at center,
+          rgba(0, 0, 0, 1) 25%,
+          rgba(0, 0, 0, 0.35) 100%
+        );
+        mask-image: radial-gradient(
+          ellipse at center,
+          rgba(0, 0, 0, 1) 25%,
+          rgba(0, 0, 0, 0.35) 100%
+        );
+      }
+
       .footer-ornament {
-        font-family: 'Amiri', serif;
         color: #e3ccb0;
-        font-size: 1.2rem;
-        margin-bottom: 0.35rem;
+        font-size: 1.05rem;
+        letter-spacing: 0.35em;
+        margin-bottom: 0.5rem;
       }
 
       footer a {
         color: #e3ccb0;
         text-decoration: none;
         font-weight: 600;
+        transition: opacity 0.2s ease;
+      }
+      footer a:hover {
+        opacity: 0.8;
       }
     </style>
   </head>
